@@ -1,5 +1,4 @@
 # SDXL inpaint LoRA pilot for Tinfoil (kohya sd-scripts).
-# Build: see deploy/tinfoil_sdxl_lora/README.md
 
 FROM nvidia/cuda:12.4.1-devel-ubuntu22.04
 
@@ -8,18 +7,26 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PIP_NO_CACHE_DIR=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git python3 python3-pip python3-venv ca-certificates \
+    git python3 python3-pip python3-dev python3-venv ca-certificates \
+    libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-RUN python3 -m pip install --upgrade pip \
-    && pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+RUN python3 -m pip install --upgrade pip setuptools wheel
 
-RUN git clone --depth 1 https://github.com/kohya-ss/sd-scripts.git /sd-scripts \
-    && pip install -r /sd-scripts/requirements.txt \
-    && pip install xformers bitsandbytes accelerate transformers diffusers safetensors huggingface_hub
+RUN git clone --depth 1 https://github.com/kohya-ss/sd-scripts.git /sd-scripts
 
+# requirements.txt ends with `-e .` — must install from /sd-scripts
+WORKDIR /sd-scripts
+
+RUN pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124 \
+    && pip install -r requirements.txt
+
+# Optional speedup; training works without it (PyTorch SDPA)
+RUN pip install xformers --index-url https://download.pytorch.org/whl/cu124 || true
+
+WORKDIR /app
 COPY dataset.toml entrypoint.sh train_env.sh /app/
 RUN chmod +x /app/entrypoint.sh /app/train_env.sh
 
