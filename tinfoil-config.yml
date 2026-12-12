@@ -8,7 +8,7 @@ gpus: 1
 
 containers:
   - name: fall11-sdxl-lora-train
-    image: "ghcr.io/YOUR_ORG/fall11-sdxl-lora@sha256:REPLACE_AFTER_BUILD"
+    image: "ghcr.io/tianBreznik/fall11diffusion@sha256:cba136a23bc2c18b3e3aa4b0e76cddcf0becf478fe3f8ebe959f236188b798d6"
     runtime: nvidia
     gpus: all
     read_only: false
