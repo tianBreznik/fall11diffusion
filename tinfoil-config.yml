@@ -1,16 +1,34 @@
-# Tinfoil Container Configuration
-# For updates: edit this file, commit, run the workflow (e.g., v0.0.2)
+# Copy into a PUBLIC GitHub config repo (Tinfoil measured release).
+# Pin `image` digest after: deploy/tinfoil_sdxl_lora/README.md
+
 cvm-version: 0.14.7
-cpus: 2
-memory: 8192
+cpus: 16
+memory: 131072
+gpus: 1
 
 containers:
-  - name: "hello-world"
-    image: "ghcr.io/tinfoilsh/tinfoil-containers-hello-world@sha256:c943b1cab16409e2e686ad71deab30364c27421852cdd6b3080df1c7a38331ed"
+  - name: fall11-sdxl-lora-train
+    image: "ghcr.io/YOUR_ORG/fall11-sdxl-lora@sha256:REPLACE_AFTER_BUILD"
+    runtime: nvidia
+    gpus: all
+    read_only: false
+    shm_size: "16g"
     env:
-      - MESSAGE: "Hello from Tinfoil"
+      - MAX_TRAIN_EPOCHS: "6"
+      - NETWORK_DIM: "32"
+      - NETWORK_ALPHA: "16"
+      - LEARNING_RATE: "0.0001"
+      - OUTPUT_NAME: "fall11_inpaint_pilot"
     secrets:
-      - GREETING_TOKEN
+      - HF_TOKEN
+    persistent_volumes:
+      - workspace:/data
+    ports:
+      - "8080:8080"
+
+networks:
+  default:
+    egress: open
 
 shim:
   upstream-port: 8080

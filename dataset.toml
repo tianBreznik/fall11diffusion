@@ -1,0 +1,17 @@
+# Kohya dataset — masks are idx_*_mask.png beside idx_*.png (255 = generate)
+
+[general]
+enable_bucket = false
+shuffle_caption = false
+caption_extension = ".txt"
+keep_tokens = 0
+
+[[datasets]]
+resolution = 512
+batch_size = 2
+
+  [[datasets.subsets]]
+  image_dir = "/data/lora_pairs/train/img"
+  conditioning_data_dir = "/data/lora_pairs/train/masks"
+  caption_extension = ".txt"
+  num_repeats = 1
