@@ -6,6 +6,10 @@ cpus: 16
 memory: 131072
 gpus: 1
 
+# Required when using persistent_volumes in containers (attach disk at instance create)
+volumes:
+  - name: workspace
+
 containers:
   - name: fall11-sdxl-lora-train
     image: "ghcr.io/tianbreznik/fall11diffusion@sha256:cba136a23bc2c18b3e3aa4b0e76cddcf0becf478fe3f8ebe959f236188b798d6"
