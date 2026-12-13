@@ -27,6 +27,8 @@ containers:
       - HF_TOKEN
     persistent_volumes:
       - workspace:/data
+    networks:
+      - default
     ports:
       - "8080:8080"
 
